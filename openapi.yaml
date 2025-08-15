@@ -1,0 +1,129 @@
+openapi: 3.0.0
+info:
+  title: A³ Books Auction API
+  version: 0.1.0
+  description: |
+    This OpenAPI definition describes a minimal API for the A³ prototype. It
+    includes two operations for performing a book purchase auction and for
+    executing a selected sponsored action.
+servers:
+  - url: http://localhost:8000
+
+paths:
+  /auction:
+    post:
+      summary: Run a book purchase auction
+      operationId: auction
+      description: |
+        Returns a sponsored action offer along with one or more organic
+        alternatives for purchasing a book.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - intent
+                - constraints
+              properties:
+                intent:
+                  type: string
+                  example: buy_book
+                constraints:
+                  type: object
+                  properties:
+                    isbn:
+                      type: string
+                      example: 978-0000000001
+                    title:
+                      type: string
+                      example: Book 1
+                    author:
+                      type: string
+                      example: Author 1
+                    format:
+                      type: string
+                      enum: [ebook, audiobook, hardcover, paperback]
+                      example: paperback
+                    budget_max:
+                      type: number
+                      example: 20.0
+                    geo:
+                      type: string
+                      example: US-MA-BOS
+      responses:
+        '200':
+          description: Auction result
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [sponsored_action, organic_alternatives]
+                properties:
+                  sponsored_action:
+                    type: object
+                    nullable: true
+                    required: [label, merchant_id, quote, why, policy, execute_token]
+                    properties:
+                      label:
+                        type: string
+                      merchant_id:
+                        type: string
+                      quote:
+                        type: object
+                        required: [price, format, availability, deeplink]
+                        properties:
+                          price: { type: number }
+                          format: { type: string }
+                          availability: { type: string }
+                          deeplink: { type: string }
+                      why:
+                        type: array
+                        items: { type: string }
+                      policy:
+                        type: object
+                        required: [disclosure, mute_brand_supported]
+                        properties:
+                          disclosure: { type: string }
+                          mute_brand_supported: { type: boolean }
+                      execute_token:
+                        type: string
+                  organic_alternatives:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        merchant: { type: string }
+                        deeplink: { type: string }
+  /execute:
+    post:
+      summary: Execute the selected sponsored action
+      operationId: execute
+      description: |
+        Confirms a sponsored action and initiates checkout. Returns an
+        action identifier and a deep link to the merchant.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [execute_token]
+              properties:
+                execute_token:
+                  type: string
+                user_inputs:
+                  type: object
+                  description: Optional user data for checkout
+      responses:
+        '200':
+          description: Execute response
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  action_id: { type: string }
+                  state: { type: string }
+                  deeplink: { type: string }

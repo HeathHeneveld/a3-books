@@ -1,0 +1,21 @@
+isbn,title,author,format,price,stock,deeplink_affiliate
+978-0000000001,Book 1,Author 1,hardcover,10.99,12,https://affiliates.example.com/book1
+978-0000000002,Book 2,Author 2,paperback,11.99,8,https://affiliates.example.com/book2
+978-0000000003,Book 3,Author 3,ebook,12.99,25,https://affiliates.example.com/book3
+978-0000000004,Book 4,Author 4,audiobook,13.99,14,https://affiliates.example.com/book4
+978-0000000005,Book 5,Author 5,hardcover,14.99,9,https://affiliates.example.com/book5
+978-0000000006,Book 6,Author 6,paperback,15.99,17,https://affiliates.example.com/book6
+978-0000000007,Book 7,Author 7,ebook,16.99,30,https://affiliates.example.com/book7
+978-0000000008,Book 8,Author 8,audiobook,17.99,21,https://affiliates.example.com/book8
+978-0000000009,Book 9,Author 9,hardcover,18.99,13,https://affiliates.example.com/book9
+978-0000000010,Book 10,Author 10,paperback,19.99,5,https://affiliates.example.com/book10
+978-0000000011,Book 11,Author 11,ebook,9.99,27,https://affiliates.example.com/book11
+978-0000000012,Book 12,Author 12,audiobook,8.99,19,https://affiliates.example.com/book12
+978-0000000013,Book 13,Author 13,hardcover,7.99,11,https://affiliates.example.com/book13
+978-0000000014,Book 14,Author 14,paperback,6.99,15,https://affiliates.example.com/book14
+978-0000000015,Book 15,Author 15,ebook,5.99,28,https://affiliates.example.com/book15
+978-0000000016,Book 16,Author 16,audiobook,4.99,23,https://affiliates.example.com/book16
+978-0000000017,Book 17,Author 17,hardcover,3.99,7,https://affiliates.example.com/book17
+978-0000000018,Book 18,Author 18,paperback,2.99,16,https://affiliates.example.com/book18
+978-0000000019,Book 19,Author 19,ebook,1.99,20,https://affiliates.example.com/book19
+978-0000000020,Book 20,Author 20,audiobook,0.99,10,https://affiliates.example.com/book20
